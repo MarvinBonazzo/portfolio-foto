@@ -37,20 +37,20 @@
     var title = h('h2', { id: p.id + '-title' }, p.title);
     title.appendChild(h('span', { class: 'year' }, String(p.year)));
     head.appendChild(title);
-    head.appendChild(h('p', {}, p.description || ''));
+    if (p.description) head.appendChild(h('p', {}, p.description));
     section.appendChild(head);
 
     var gallery = h('div', { class: 'gallery' });
     photos.forEach(function (img, i) {
       var fig = h('figure', { class: format(img) });
-      var btn = h('button', { type: 'button', 'aria-label': 'Ingrandisci: ' + (img.caption || 'immagine') });
+      var btn = h('button', { type: 'button', 'aria-label': 'Ingrandisci: ' + (img.alt || img.caption || 'immagine') });
       var el = h('img', {
         src: window.MB.resolve(img.mid || img.src),
         srcset: window.MB.srcset(img),
         sizes: '(max-width: 760px) 100vw, 920px',
         width: img.width,
         height: img.height,
-        alt: img.caption || '',
+        alt: img.alt || img.caption || '',
         loading: 'lazy',
         decoding: 'async'
       });

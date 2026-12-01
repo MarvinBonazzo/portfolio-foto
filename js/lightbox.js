@@ -35,8 +35,6 @@
   var list = [];
   var index = 0;
   var lastFocus = null;
-  var projects = {};
-  (window.PROJECTS || []).forEach(function (p) { projects[p.id] = p; });
 
   var SIZES = '(max-width: 760px) 100vw, 86vw';
 
@@ -61,15 +59,11 @@
     img.sizes = SIZES;
     img.srcset = window.MB.srcset(item);
     img.src = srcOf(item);
-    img.alt = item.caption || '';
+    img.alt = item.alt || item.caption || '';
     if (img.complete && img.naturalWidth) img.classList.add('is-loaded');
 
-    var p = projects[item.project];
-    caption.innerHTML = '';
-    var c = document.createElement('span');
-    c.textContent = item.caption || '';
-    caption.appendChild(c);
-    if (p) caption.appendChild(document.createTextNode(' — ' + p.title + ', ' + p.year));
+    caption.textContent = item.caption || '';
+    caption.hidden = !item.caption;
 
     count.textContent = (index + 1) + ' / ' + list.length;
     var multi = list.length > 1;

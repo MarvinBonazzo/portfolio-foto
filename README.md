@@ -5,7 +5,7 @@ Sito statico (HTML, CSS, JavaScript vanilla): nessun framework, nessun build ste
 ```
 index.html            home con la tela infinita
 progetti/index.html   elenco progetti (generato da data/images.js)
-about/index.html      bio, CV, contatti
+about/index.html      about
 css/style.css
 js/canvas.js          tela trascinabile, inerzia, parallasse, virtualizzazione
 js/lightbox.js        lightbox a schermo intero
@@ -42,19 +42,16 @@ Ogni foto è salvata in tre versioni WebP (senza metadati EXIF/GPS) e il browser
 2. Apri `data/images.js` e sostituisci gli oggetti di `IMAGES`:
 
    ```js
-   { src: "images/foto-s.webp", mid: "images/foto-m.webp", full: "images/foto-l.webp", width: 2800, height: 1863, caption: "Titolo, 2025", project: "autunno-2024" },
+   { src: "images/foto-s.webp", mid: "images/foto-m.webp", full: "images/foto-l.webp", width: 2800, height: 1863, alt: "Descrizione", project: "firenze" },
    ```
 
    - `width` e `height` sono le dimensioni del file più grande (`-l`).
-   - Basta anche solo `src` (un JPEG qualsiasi): in quel caso viene usato ovunque.
-
-   - `width` e `height` sono le dimensioni reali del file (servono per le proporzioni).
-   - `caption` è anche il testo alternativo.
+   - `alt` è una breve descrizione per i lettori di schermo; `caption` (facoltativa) è la didascalia visibile.
    - `project` deve corrispondere a un `id` in `PROJECTS`.
-   - Facoltativo: `full: "images/foto-grande.jpg"` per una versione più grande nel lightbox.
+   - Basta anche solo `src` (un JPEG qualsiasi): in quel caso viene usato ovunque.
 3. Modifica `PROJECTS` (titolo, anno, descrizione) nello stesso file.
 
-Il ritratto, la bio, il CV, l'indirizzo email e il link Instagram sono direttamente nell'HTML: cerca `ciao@marvinbonazzo.it` e `instagram.com/` in `index.html`, `progetti/index.html` e `about/index.html`.
+Il testo della pagina About è direttamente in `about/index.html`.
 
 ## Pubblicare su GitHub Pages
 

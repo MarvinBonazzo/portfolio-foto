@@ -550,3 +550,19 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* About */
+.about-main {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.about-line {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 64px);
+  color: var(--accent);
+}

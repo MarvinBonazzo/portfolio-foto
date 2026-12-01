@@ -129,13 +129,13 @@
     node.style.width = item.w + 'px';
     node.style.height = item.h + 'px';
     node.dataset.index = item.index;
-    node.setAttribute('aria-label', 'Apri: ' + (data.caption || 'immagine'));
+    node.setAttribute('aria-label', 'Apri: ' + (data.alt || data.caption || 'immagine'));
     img.sizes = item.w + 'px';
     if (img.getAttribute('src') !== src) {
       img.classList.remove('is-loaded');
       img.width = data.width;
       img.height = data.height;
-      img.alt = data.caption || '';
+      img.alt = data.alt || data.caption || '';
       img.srcset = window.MB.srcset(data);
       img.src = src;
       if (img.complete && img.naturalWidth) img.classList.add('is-loaded');
