@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it" class="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marvin Bonazzo</title>
+  <meta name="description" content="Marvin Bonazzo — portfolio fotografico.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#hero-menu">Vai al menu</a>
+
+  <a class="site-name" href="./">Marvin Bonazzo</a>
+
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="overlay-menu" aria-label="Apri il menu">
+    <span></span><span></span>
+  </button>
+
+  <nav class="overlay-menu" id="overlay-menu" aria-label="Menu principale">
+    <ul>
+      <li><a href="./" aria-current="page">Home</a></li>
+      <li><a href="progetti/">Progetti</a></li>
+      <li><a href="about/">About</a></li>
+      <li><a href="about/#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+
+  <nav class="hero-menu" id="hero-menu" aria-label="Sezioni">
+    <ul>
+      <li><a href="progetti/">Progetti</a></li>
+      <li><a href="about/">About</a></li>
+      <li><a href="about/#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+
+  <main class="canvas" id="canvas" tabindex="-1" aria-label="Tela di fotografie: trascina o usa le frecce per esplorare">
+    <div class="canvas-layer"></div>
+  </main>
+
+  <p class="canvas-hint" aria-hidden="true">Trascina per esplorare</p>
+
+  <a class="corner corner--left" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a class="corner corner--right" href="mailto:ciao@marvinbonazzo.it" aria-label="Scrivimi una mail">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+  </a>
+
+  <script src="data/images.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/canvas.js"></script>
+</body>
+</html>
