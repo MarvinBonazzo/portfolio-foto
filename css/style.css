@@ -124,7 +124,9 @@ button {
   display: grid;
   place-items: center;
   color: var(--ink);
-  opacity: .8;
+  border-radius: 50%;
+  background: rgba(250, 250, 248, .82);
+  opacity: .85;
   transition: opacity .3s, color .3s;
 }
 .corner:hover { opacity: 1; color: var(--accent); }
@@ -556,6 +558,8 @@ button {
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
+  flex-direction: column;
+  text-align: center;
   align-items: center;
   justify-content: center;
   padding-top: 0;
@@ -566,3 +570,19 @@ button {
   font-size: clamp(36px, 6vw, 64px);
   color: var(--accent);
 }
+.about-sub {
+  margin: 10px 0 0;
+  font-size: clamp(20px, 2.4vw, 26px);
+}
+.about-contacts {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  font-size: 16px;
+}
+.about-contacts li { margin: 4px 0; }
+.about-contacts a {
+  color: var(--muted);
+  transition: color .3s;
+}
+.about-contacts a:hover { color: var(--accent-dark); }

@@ -1,4 +1,4 @@
-# Marvin Bonazzo — portfolio
+# Rhic Arriola — portfolio
 
 Sito statico (HTML, CSS, JavaScript vanilla): nessun framework, nessun build step.
 
