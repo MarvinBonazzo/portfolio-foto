@@ -13,6 +13,8 @@ js/menu.js            menu hamburger + utility condivise
 js/projects.js        costruisce la pagina Progetti
 data/images.js        TUTTE le foto e i progetti
 images/               le tue foto
+anteprima.jpg         immagine mostrata quando si condivide il link (1200×630)
+icona.svg             icona della scheda del browser
 ```
 
 ## Provarlo in locale

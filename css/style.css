@@ -603,9 +603,19 @@ button {
   padding: 0;
   font-size: 16px;
 }
-.about-contacts li { margin: 4px 0; }
+.about-contacts li { margin: 0; }
 .about-contacts a {
+  display: inline-block;
+  padding: 8px 12px;
   color: var(--muted);
   transition: color .3s;
 }
 .about-contacts a:hover { color: var(--accent-dark); }
+
+.no-js {
+  position: fixed;
+  left: 0; right: 0; bottom: 90px;
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
