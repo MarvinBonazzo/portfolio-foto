@@ -447,33 +447,48 @@ button {
 .project-index a:hover { color: var(--accent); padding-left: 10px; }
 .project-index .year { color: var(--muted); }
 
-.project { margin-bottom: 220px; scroll-margin-top: 120px; }
+.project { margin-bottom: 160px; scroll-margin-top: 110px; }
 .project-head {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 16px 48px;
-  margin-bottom: 96px;
+  margin-bottom: 56px;
 }
 .project-head h2 { margin: 0; font-size: 32px; line-height: 1.2; }
 .project-head .year { color: var(--muted); font-size: 16px; display: block; margin-top: 6px; }
 .project-head p { margin: 0; max-width: 34em; }
 
+/* Due colonne: le orizzontali le occupano entrambe, due verticali vicine stanno affiancate
+   (la seconda un po' più in basso). projects.js assegna .is-right alla seconda e .is-alone a chi resta sola. */
 .gallery {
-  display: flex;
-  flex-direction: column;
-  gap: 140px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px 56px;
+  align-items: start;
 }
-.gallery figure { margin: 0; }
-.gallery figure:nth-child(odd) { align-self: flex-start; }
-.gallery figure:nth-child(even) { align-self: flex-end; }
-.gallery .portrait { width: min(560px, 100%); }
-.gallery .landscape { width: 100%; }
+.gallery figure { margin: 0; grid-column: 1 / -1; }
+.gallery .portrait { grid-column: 1; }
+.gallery .portrait.is-right { grid-column: 2; margin-top: 88px; }
+.gallery .is-alone { width: min(560px, 100%); grid-column: 1 / -1; }
+.gallery .is-alone.is-right { grid-column: 1 / -1; justify-self: end; margin-top: 0; }
 .gallery .square { width: min(680px, 100%); }
 .gallery button {
   display: block;
   width: 100%;
   cursor: zoom-in;
 }
+.gallery button img { transition: box-shadow .3s var(--ease); }
+@media (hover: hover) { .gallery button:hover img { box-shadow: var(--shadow-hover); } }
+.to-index {
+  display: inline-block;
+  margin-top: 56px;
+  padding: 10px 0;
+  font-size: 16px;
+  color: var(--muted);
+  transition: color .3s;
+}
+.to-index:hover { color: var(--accent-dark); }
+#project-index { scroll-margin-top: 200px; }
 .gallery img {
   width: 100%;
   height: auto;
@@ -546,9 +561,10 @@ button {
   .lightbox-caption { padding: 18px 64px 30px; }
   .page-main { padding: 130px 20px 120px; }
   .project-head { grid-template-columns: 1fr; margin-bottom: 56px; }
-  .gallery { gap: 72px; }
-  .gallery figure { width: 100% !important; }
-  .project { margin-bottom: 140px; }
+  .gallery { display: flex; flex-direction: column; gap: 48px; }
+  .gallery figure { width: 100% !important; margin-top: 0 !important; }
+  .project { margin-bottom: 96px; }
+  .project-index { margin-bottom: 96px; }
   .about-grid { grid-template-columns: 1fr; gap: 48px; }
   .cv li { grid-template-columns: 64px 1fr; gap: 16px; }
 }
