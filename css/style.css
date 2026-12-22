@@ -355,19 +355,13 @@ button {
   touch-action: pan-y;
 }
 .lightbox-img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  flex: none;
   object-fit: contain;
+  background: var(--tile-bg) center / 100% 100% no-repeat;   /* sotto: la versione piccola, già scaricata */
   box-shadow: var(--shadow);
-  opacity: 0;
-  transform: scale(.985);
-  transition: opacity .4s var(--ease), transform .5s var(--ease);
   user-select: none;
   -webkit-user-drag: none;
 }
-.lightbox-img.is-loaded { opacity: 1; transform: none; }
 .lightbox-caption {
   margin: 0;
   padding: 18px 24px 34px;

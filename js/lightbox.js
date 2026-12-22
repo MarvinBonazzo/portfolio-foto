@@ -36,7 +36,22 @@
   var index = 0;
   var lastFocus = null;
 
-  var SIZES = '(max-width: 760px) 100vw, 86vw';
+  // Riquadro che la foto occuperà. Serve prima che arrivi il file grande: così si vede subito la versione
+  // piccola già scaricata, nella misura giusta, e si chiede al server solo la grandezza che serve.
+  function box(item) {
+    var cs = getComputedStyle(stage);
+    var w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var k = Math.min(w / item.width, h / item.height, 1);
+    return { w: Math.max(1, Math.round(item.width * k)), h: Math.max(1, Math.round(item.height * k)) };
+  }
+
+  function fit() {
+    if (!list[index]) return;
+    var b = box(list[index]);
+    img.style.width = b.w + 'px';
+    img.style.height = b.h + 'px';
+  }
 
   function srcOf(item) { return window.MB.resolve(item.full || item.src); }
 
@@ -44,7 +59,7 @@
     var item = list[(i + list.length) % list.length];
     if (!item) return;
     var im = new Image();
-    im.sizes = SIZES;
+    im.sizes = box(item).w + 'px';
     im.srcset = window.MB.srcset(item);
     im.src = srcOf(item);
   }
@@ -52,15 +67,14 @@
   function show(i) {
     index = (i + list.length) % list.length;
     var item = list[index];
-    img.classList.remove('is-loaded');
-    img.onload = function () { img.classList.add('is-loaded'); };
-    img.width = item.width;
-    img.height = item.height;
-    img.sizes = SIZES;
+    img.removeAttribute('srcset');
+    img.removeAttribute('src');
+    img.alt = item.alt || item.caption || '';
+    img.style.backgroundImage = 'url("' + window.MB.resolve(item.src) + '")';
+    fit();
+    img.sizes = box(item).w + 'px';
     img.srcset = window.MB.srcset(item);
     img.src = srcOf(item);
-    img.alt = item.alt || item.caption || '';
-    if (img.complete && img.naturalWidth) img.classList.add('is-loaded');
 
     caption.textContent = item.caption || '';
     caption.hidden = !item.caption;
@@ -76,6 +90,8 @@
     list = items;
     lastFocus = document.activeElement;
     show(i || 0);
+    // Una voce in più nella cronologia: il tasto indietro del telefono chiude la foto, non il sito.
+    history.pushState({ lightbox: true }, '');
     el.classList.add('is-open');
     el.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('lightbox-open');
@@ -83,7 +99,9 @@
     btnClose.focus({ preventScroll: true });
   }
 
-  function close() {
+  function close(fromHistory) {
+    if (!isOpen()) return;
+    if (fromHistory !== true) history.back();
     el.classList.remove('is-open');
     el.setAttribute('aria-hidden', 'true');
     // Il focus torna all'elemento di partenza prima di togliere la classe,
@@ -98,6 +116,8 @@
   btnPrev.addEventListener('click', function () { show(index - 1); });
   btnNext.addEventListener('click', function () { show(index + 1); });
   btnClose.addEventListener('click', close);
+  window.addEventListener('popstate', function () { close(true); });
+  window.addEventListener('resize', function () { if (isOpen()) fit(); });
 
   // Click sullo sfondo vuoto chiude.
   stage.addEventListener('click', function (e) { if (e.target === stage) close(); });
