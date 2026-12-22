@@ -86,8 +86,17 @@ button {
   z-index: 40;
   font-size: 18px;
   letter-spacing: .01em;
-  text-shadow: 0 0 10px var(--bg), 0 0 2px var(--bg);
+  padding: 8px 14px;
+  margin: -8px -14px;
+  border-radius: 99px;
+  transition: color .3s;
 }
+.site-name:hover { color: var(--accent-dark); }
+
+/* In home passano sotto foto di ogni colore: stesso fondo chiaro dei due bottoni in basso */
+.home .site-name,
+.home .menu-toggle,
+.home .canvas-hint { background: rgba(250, 250, 248, .82); }
 
 .menu-toggle {
   position: fixed;
@@ -99,14 +108,16 @@ button {
   display: grid;
   place-items: center;
   color: var(--ink);
+  border-radius: 50%;
+  transition: color .3s;
 }
+.menu-toggle:hover { color: var(--accent); }
 .menu-toggle span {
   position: absolute;
   width: 26px;
   height: 1.5px;
   background: currentColor;
   border-radius: 1px;
-  box-shadow: 0 0 6px var(--bg);
   transition: transform .4s var(--ease), background-color .3s;
 }
 .menu-toggle span:nth-child(1) { transform: translateY(-4.5px); }
@@ -302,13 +313,15 @@ button {
 .canvas-hint {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--edge) - 2px);
+  bottom: calc(var(--edge) - 7px);
   transform: translateX(-50%);
   z-index: 10;
   margin: 0;
+  padding: 6px 14px;
+  border-radius: 99px;
   font-size: 14px;
   color: var(--muted);
-  text-shadow: 0 0 8px var(--bg), 0 0 2px var(--bg);
+  white-space: nowrap;
   pointer-events: none;
   transition: opacity 1s var(--ease);
 }
