@@ -40,14 +40,27 @@
     if (p.description) head.appendChild(h('p', {}, p.description));
     section.appendChild(head);
 
+    // Due verticali di seguito stanno affiancate; una verticale rimasta sola va a sinistra o a destra, a turno.
     var gallery = h('div', { class: 'gallery' });
+    var classes = [];
+    var alone = 0;
+    for (var n = 0; n < photos.length; n++) {
+      var f = format(photos[n]);
+      if (f === 'portrait' && photos[n + 1] && format(photos[n + 1]) === 'portrait') {
+        classes[n] = f;
+        classes[++n] = f + ' is-right';
+      } else {
+        classes[n] = f === 'portrait' ? f + ' is-alone' + (alone++ % 2 ? ' is-right' : '') : f;
+      }
+    }
     photos.forEach(function (img, i) {
-      var fig = h('figure', { class: format(img) });
+      var pair = /portrait/.test(classes[i]) && !/is-alone/.test(classes[i]);
+      var fig = h('figure', { class: classes[i] });
       var btn = h('button', { type: 'button', 'aria-label': 'Ingrandisci: ' + (img.alt || img.caption || 'immagine') });
       var el = h('img', {
         src: window.MB.resolve(img.mid || img.src),
         srcset: window.MB.srcset(img),
-        sizes: '(max-width: 760px) 100vw, 920px',
+        sizes: '(max-width: 760px) 100vw, ' + (pair ? '430px' : /portrait/.test(classes[i]) ? '560px' : '920px'),
         width: img.width,
         height: img.height,
         alt: img.alt || img.caption || '',
@@ -61,6 +74,7 @@
       gallery.appendChild(fig);
     });
     section.appendChild(gallery);
+    section.appendChild(h('a', { class: 'to-index', href: '#project-index' }, '↑ Tutti i progetti'));
     list.appendChild(section);
   });
 

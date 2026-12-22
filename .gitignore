@@ -1,5 +1,6 @@
 # Originali ad alta risoluzione: non pubblicare
 /*.jpg
 /*.JPG
+!/anteprima.jpg
 .DS_Store
 .claude/
