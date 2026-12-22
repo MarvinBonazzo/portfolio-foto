@@ -210,11 +210,21 @@
     cam.x += dx;
     cam.y += dy;
     dirty = true;
+    wake();
   }
 
-  var last = performance.now();
+  // Il ciclo gira solo quando qualcosa si muove: a tela ferma il telefono non consuma batteria.
+  var last = 0;
+  var frame = 0;
+  function wake() {
+    if (frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(loop);
+  }
+
   function loop(now) {
-    var dt = Math.min(48, now - last);
+    frame = 0;
+    var dt = Math.max(0, Math.min(48, now - last));
     last = now;
 
     if (keys.x || keys.y) {
@@ -242,7 +252,7 @@
 
     if (dirty) { render(); dirty = false; }
     if (moving && hint && !hint.classList.contains('is-hidden') && moved) hint.classList.add('is-hidden');
-    requestAnimationFrame(loop);
+    if (!frame && (dirty || keys.x || keys.y || target || (!dragging && (vel.x || vel.y)))) frame = requestAnimationFrame(loop);
   }
 
   // ---------- Drag (mouse + touch) ----------
@@ -287,6 +297,7 @@
     pointerId = null;
     dragging = false;
     document.documentElement.classList.remove('is-dragging');
+    wake();
     if (!moved) return;
     suppressClick = true;
     var a = samples[0], b = samples[samples.length - 1];
@@ -330,6 +341,7 @@
   function updateKeys() {
     keys.x = (held.ArrowRight ? 1 : 0) - (held.ArrowLeft ? 1 : 0);
     keys.y = (held.ArrowDown ? 1 : 0) - (held.ArrowUp ? 1 : 0);
+    if (keys.x || keys.y) wake();
   }
 
   function canUseArrows() {
@@ -370,6 +382,7 @@
     var dy = tile._sy + item.h / 2 - vh / 2;
     vel.x = vel.y = 0;
     target = { x: cam.x + dx, y: cam.y + dy / speed };
+    wake();
   });
 
   // Il focus su una foto ai bordi non deve far scorrere il contenitore.
@@ -385,11 +398,12 @@
       active.clear();
     }
     dirty = true;
+    wake();
   });
 
   buildLayout();
   // Parte da un punto qualunque del blocco, non dall'angolo.
   cam.x = tileW * 0.37 - vw / 2;
   cam.y = 0;
-  requestAnimationFrame(function (now) { last = now; loop(now); });
+  wake();
 })();
